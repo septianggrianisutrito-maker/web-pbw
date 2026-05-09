@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pengiriman SITTA Universitas Terbuka</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-pink-200 via-pink-100 to-blue-200 overflow-x-hidden"
+      style="font-family: 'Roboto', sans-serif;">
+
+    <!-- Navbar -->
+    <nav class="bg-gradient-to-r from-pink-300 via-pink-200 to-blue-300
+            backdrop-blur text-gray-700 px-6 py-4
+            flex flex-wrap justify-between items-center
+            shadow-md border-b border-white/40 relative z-50">
+
+    <!-- Logo -->
+    <a href="dashboard.html" class="flex items-center gap-3">
+        <div class="bg-white p-2 rounded-xl shadow-sm">
+            <i class="fa-solid fa-book-open text-blue-400 text-xl"></i>
+        </div>
+        <span class="font-bold text-xl tracking-wide hidden sm:block">
+            SITTA Universitas Terbuka
+        </span>
+    </a>
+
+    <!-- Menu -->
+    <ul class="hidden md:flex space-x-8 items-center font-medium text-sm">
+
+        <li>
+            <a href="stock.html" class="hover:text-blue-500 transition-colors">
+                Informasi Bahan Ajar
+            </a>
+        </li>
+
+        <li>
+            <a href="tracking.html" class="text-pink-500 hover:text-blue-500 transition-colors">
+                Tracking Pengiriman
+            </a>
+        </li>
+
+    <!-- Dropdown -->
+    <li class="relative" id="laporanDropdownBtn">
+
+            <button type="button"
+                    class="flex items-center gap-1 hover:text-blue-500 transition-colors">
+                <span>Laporan</span>
+                <i class="fa-solid fa-caret-down"></i>
+            </button>
+
+            <div id="laporanDropdownMenu"
+                 class="hidden absolute left-0 mt-3 w-64
+                        bg-white/95 backdrop-blur rounded-2xl
+                        shadow-2xl border border-pink-100
+                        overflow-hidden z-50">
+
+                <a href="#"
+                   class="block px-4 py-3 text-sm text-gray-700
+                          hover:bg-pink-50 hover:text-pink-500
+                          transition-colors border-b border-pink-50">
+                    Monitoring Progress Delivery Order
+                </a>
+
+                <a href="#"
+                   class="block px-4 py-3 text-sm text-gray-700
+                          hover:bg-pink-50 hover:text-pink-500
+                          transition-colors">
+                    Rekap Bahan Ajar
+                </a>
+            </div>
+        </li>
+
+        <li>
+            <a href="#" class="hover:text-blue-500 transition-colors">
+                Histori Transaksi
+            </a>
+        </li>
+    </ul>
+
+    <!-- Logout -->
+    <button id="logoutBtn"
+            class="bg-gradient-to-r from-pink-400 to-blue-400
+                   hover:from-pink-500 hover:to-blue-500
+                   text-white font-bold py-2 px-5 rounded-xl
+                   shadow-md hover:shadow-xl transition-all duration-300 text-sm">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </button>
+</nav>
+
+    <!-- Soft header -->
+    <div class="h-40 bg-gradient-to-r from-pink-300/70 via-pink-200/60 to-blue-300/70 blur-3xl"></div>
+
+    <!-- Main -->
+    <main class="container mx-auto px-4 -mt-24 relative z-20 pb-12">
+
+    <!-- Card -->
+    <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl
+                p-8 mb-8 border border-pink-100 max-w-2xl mx-auto">
+
+        <div class="text-center mb-6">
+
+            <div class="bg-pink-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-pink-500">
+                <i class="fa-solid fa-magnifying-glass-location text-2xl"></i>
+            </div>
+
+            <h2 class="text-2xl font-bold text-transparent bg-clip-text
+                       bg-gradient-to-r from-pink-500 to-blue-500">
+                Tracking Pengiriman
+            </h2>
+
+            <p class="text-gray-500 text-sm mt-1">
+                Lacak status pengiriman bahan ajar Anda
+            </p>
+        </div>
+
+    <!-- Input -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+
+            <div class="relative w-full sm:w-2/3">
+
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fa-solid fa-box text-gray-400"></i>
+                </div>
+
+                <input type="text" id="inputDO"
+                       placeholder="Masukkan Nomor DO (Contoh: DO12345)"
+                       class="w-full pl-10 pr-4 py-3 rounded-xl border border-pink-100
+                              bg-white/80 focus:bg-white
+                              focus:ring-2 focus:ring-pink-300 focus:border-pink-300
+                              outline-none transition-all">
+            </div>
+
+            <button id="findBtn"
+                    class="w-full sm:w-auto bg-gradient-to-r from-pink-400 to-blue-400
+                           hover:from-pink-500 hover:to-blue-500
+                           text-white font-bold py-3 px-6 rounded-xl
+                           shadow-md hover:shadow-xl transition-all
+                           flex items-center justify-center gap-2">
+
+                <i class="fa-solid fa-search"></i>
+                Lacak
+            </button>
+        </div>
+    </div>
+
+    <!-- Result -->
+    <div id="trackingResult" class="max-w-3xl mx-auto"></div>
+
+    </main>
+
+    <!-- Script Dropdown -->
+    <script>
+    const laporanBtn = document.getElementById("laporanDropdownBtn");
+    const laporanMenu = document.getElementById("laporanDropdownMenu");
+
+    laporanBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        laporanMenu.classList.toggle("hidden");
+});
+
+    document.addEventListener("click", function (e) {
+        if (!laporanBtn.contains(e.target)) {
+            laporanMenu.classList.add("hidden");
+    }
+});
+    </script>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+
+    </body>
+</html>

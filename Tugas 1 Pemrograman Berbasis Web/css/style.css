@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;600&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f8ff;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1b1b1b;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #896c02;
+}
+
+/* =========================================
+   ANIMASI
+========================================= */
+.floating-card {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #f97316;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+   CARD
+========================================= */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================================
+   DROPDOWN BARU
+========================================= */
+
+/* Parent dropdown */
+.dropdown-wrapper {
+    position: relative;
+}
+
+/* Menu dropdown */
+#laporanDropdownMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    z-index: 9999;
+    overflow: hidden;
+    animation: fadeIn 0.25s ease;
+}
+
+/* =========================================
+   TIMELINE
+========================================= */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1.5rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background-color: #e5e7eb;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Titik Timeline */
+.timeline-dot {
+    position: absolute;
+    left: -1.8rem;
+    top: 1rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background-color: #f97316;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px #f97316;
+    z-index: 2;
+}
+
+/* Card Timeline */
+.timeline-content {
+    background: #ffffff;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Header Timeline */
+.timeline-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+/* ICON TRUK (satu)*/
+.timeline-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 14px;
+}
+
+/* WAKTU */
+.timeline-time {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* STATUS */
+.timeline-status {
+    color: #374151;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-left: 44px;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+table th,
+table td {
+    border-bottom: 1px solid #eee;
+    padding: 12px;
+    text-align: center;
+    font-size: 15px;
+}
+
+table th {
+    background-color: #1b6dc1;
+    color: white;
+}
+
+table tr:hover {
+    background-color: #f0f8ff;
+}
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* =========================================
+   FORM
+========================================= */
+#formTambah {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+}
+
+form#formTambah {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+form#formTambah button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* =========================================
+   LOGIN
+========================================= */
+.login-container {
+    max-width: 400px;
+    margin: 10% auto;
+    background-color: #fff;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 25px;
+}
+
+#loginForm button,
+.find-button {
+    background-color: #e8b802;
+    color: #29303B;
+    font-weight: 700;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: 100%;
+}
+
+#loginForm a {
+    text-align: left;
+    color: #1b6dc1;
+    text-decoration: none;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 10px;
+    margin-bottom: 10%;
+}
+
+.links {
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+.links a {
+    color: #1b6dc1;
+    text-decoration: none;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+.container {
+    margin: auto;
+    max-width: 75vw;
+}
+
+.container h2 {
+    margin-top: 25px;
+}
+
+/* =========================================
+   STATUS BADGE
+========================================= */
+.status-dalam-perjalanan {
+    background-color: #eaf4ff;
+    color: #1b6dc1;
+    border-color: #cfe6ff;
+}
+
+.status-dikirim {
+    background-color: #ecfdf5;
+    color: #16a34a;
+    border-color: #bbf7d0;
+}
+
+.status-dikemas {
+    background-color: #fffbeb;
+    color: #f59e0b;
+    border-color: #fde68a;
+}
+
+.status-selesai {
+    background-color: #ecfdf5;
+    color: #16a34a;
+    border-color: #bbf7d0;
+}
+
+.status-proses {
+    background-color: #fffbeb;
+    color: #f59e0b;
+    border-color: #fde68a;
+}
+
+.status-dalam-perjalanan,
+.status-dikirim,
+.status-dikemas,
+.status-selesai,
+.status-proses {
+    display: inline-block;
+    padding: .375rem .75rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 9999px;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   GREETING
+========================================= */
+#greeting {
+    color: #1b1b1b;
+    font-weight: 600;
+    text-align: center;
+    margin: 20px auto;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+    .menu ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    form#formTambah input {
+        width: 100%;
+    }
+
+    .tracking-container,
+    .login-container {
+        width: 90%;
+    }
+}
